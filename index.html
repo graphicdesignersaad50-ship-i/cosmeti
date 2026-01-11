@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAHEED COSMETICS - Shop</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            height: 60vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; color: white; text-align: center;
+        }
+
+        .hero h1 { font-size: 3.5rem; letter-spacing: 3px; }
+
+        /* Typing Effect */
+        .typing-effect {
+            font-size: 1.5rem; color: #d4a373; font-weight: bold;
+            overflow: hidden; border-right: 3px solid #d4a373;
+            white-space: nowrap; margin: 10px auto; width: 0;
+            animation: typing 3.5s steps(30, end) forwards, blink 0.75s infinite;
+        }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        @keyframes blink { from, to { border-color: transparent; } 50% { border-color: #d4a373; } }
+
+        /* Main Container */
+        .container { padding: 50px 8%; text-align: center; }
+
+        .product-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; margin-top: 30px;
+        }
+
+        .product-card {
+            background: white; padding: 20px; border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: 0.3s;
+        }
+
+        .product-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block; margin-top: 15px; padding: 12px 25px;
+            background: #d4a373; color: white; text-decoration: none;
+            border-radius: 5px; cursor: pointer; border: none; font-size: 1rem;
+        }
+        .btn:hover { background: #b88a5d; }
+
+        /* More Products Section (Hidden by default) */
+        .more-products {
+            display: none; /* Shuru mein chhupa hua */
+            margin-top: 50px; padding: 40px; background: #f9f9f9;
+            border-top: 5px solid #d4a373; border-radius: 20px;
+        }
+
+        .more-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px; margin-top: 20px;
+        }
+
+        .more-grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; border: 2px solid #ddd; }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>WAHEED COSMETICS</h1>
+        <div class="typing-effect">Aapki Khoobsurati, Hamari Pehchan</div>
+    </header>
+
+    <section class="container">
+        <h2>Hamari Main Categories</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500" alt="Bridal">
+                <h3>Bridal Kit</h3>
+                <p>30+ New Designs Available</p>
+                <button class="btn" onclick="showProducts('Bridal Collection')">View All Items</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1627384113743-6bd5a479fffd?w=500" alt="Perfume">
+                <h3>Perfumes</h3>
+                <p>Fragrances for Everyone</p>
+                <button class="btn" onclick="showProducts('Perfume Collection')">View All Items</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc4033c8?w=500" alt="Skincare">
+                <h3>Skincare</h3>
+                <p>Natural Beauty Products</p>
+                <button class="btn" onclick="showProducts('Skincare Collection')">View All Items</button>
+            </div>
+
+        </div>
+
+        <div id="gallery-section" class="more-products">
+            <h2 id="gallery-title">Collection</h2>
+            <div id="images-container" class="more-grid">
+                </div>
+            <button class="btn" style="background:#333; margin-top:30px;" onclick="closeGallery()">Close Gallery</button>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 30px; background: #222; color: #fff; margin-top: 50px;">
+        <p>&copy; 2026 WAHEED COSMETICS | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function showProducts(categoryName) {
+            const gallery = document.getElementById('gallery-section');
+            const container = document.getElementById('images-container');
+            const title = document.getElementById('gallery-title');
+
+            // Pehle wala kachra saaf karein
+            container.innerHTML = "";
+            title.innerText = categoryName;
+
+            // 30 images ka loop
+            for (let i = 1; i <= 30; i++) {
+                const img = document.createElement('img');
+                // Alag alag images dikhane ke liye random ID
+                img.src = `https://picsum.photos/200/200?random=${Math.random() * i}`;
+                img.alt = "Cosmetic Item";
+                container.appendChild(img);
+            }
+
+            // Gallery dikhayen
+            gallery.style.display = "block";
+            
+            // Screen ko gallery ki taraf scroll karein
+            gallery.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeGallery() {
+            document.getElementById('gallery-section').style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
